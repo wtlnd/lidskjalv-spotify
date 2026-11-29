@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Lidskjalv · Spotify</title>
+<title>Lidskjalv · Sign in</title>
 <style>
   /* Lidskjalv's night and ink; system fonts only, so the page asks nothing of anyone else. */
   :root { --night: #0c1120; --ink: #ece8e1; --mute: #a9adb8; color-scheme: dark; }
@@ -28,7 +28,7 @@
   <button id="again" type="button" hidden>Try again</button>
 </main>
 <script>
-// Spotify sends the phone here after "Agree", with a one-time code. The code goes on to the TV that asked for it,
+// A music or video service (Spotify first) sends the phone here after "Agree", with a one-time code. The code goes on to the TV that asked for it,
 // at the home-network address it put in `state` ("<check>~<address>:<port>"). Only home-network addresses are
 // accepted, so this page can't be used to send anyone elsewhere. The code is useless without the secret the TV kept.
 (function () {
@@ -38,12 +38,12 @@
   function say(t, l) { title.textContent = t; line.textContent = l; }
 
   if (error === "access_denied") return say("You didn't allow Lidskjalv", "Start again from the TV whenever you like.");
-  if (error) return say("Spotify didn't sign you in", "Start again from the TV.");
+  if (error) return say("That didn't sign you in", "Start again from the TV.");
 
   var m = /^[A-Za-z0-9_-]{16,64}~((?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}):(\d{2,5})$/.exec(state);
-  if (!code || !m) return say("Open this from your TV", "On the TV, go to Settings, Spotify, and scan the code there with your phone.");
+  if (!code || !m) return say("Open this from your TV", "On the TV, open the app's sign-in under Settings and scan the code there with your phone.");
 
-  var tv = "http://" + m[1] + ":" + m[2] + "/spotify?code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state);
+  var tv = "http://" + m[1] + ":" + m[2] + "/signin?code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state);
   function go() { location.assign(tv); }
   again.onclick = go;
 
