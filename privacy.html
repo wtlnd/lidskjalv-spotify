@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Lidskjalv · Privacy</title>
+<style>
+  /* The hand-off page's night and ink; system fonts only. */
+  :root { --night: #0c1120; --ink: #ece8e1; --mute: #a9adb8; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 400 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 48px 24px; }
+  main { max-width: 38rem; margin: 0 auto; }
+  h1 { margin: 0 0 18px; font: 400 36px/1.15 Georgia, "Times New Roman", serif; text-wrap: balance; }
+  h2 { margin: 32px 0 8px; font: 600 19px/1.3 system-ui, sans-serif; }
+  p, li { color: var(--mute); }
+  a { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy</h1>
+<p>Lidskjalv is a Home screen for one Android TV. It has no servers and no accounts of its own, and it collects nothing about you.</p>
+
+<h2>What it reads, when you connect an app</h2>
+<ul>
+  <li><strong>YouTube</strong> (read only): the list of channels you subscribe to, to show their new videos. The videos themselves come from each channel's public feed.</li>
+  <li><strong>Spotify</strong>: what you played lately, your playlists and podcasts, and what's playing, so you can play them on the TV.</li>
+</ul>
+
+<h2>Where it goes</h2>
+<p>Everything stays on the TV. The sign-in tokens are kept in the app's private storage, left out of its backups, and never sent anywhere but to the service they belong to. Nothing is shared with, sold to or shown to anyone else, and nothing is used for advertising. Lidskjalv's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+
+<h2>Taking it back</h2>
+<p>Disconnect an app under Settings on the TV, which deletes its tokens there. You can also remove Lidskjalv's access from your Google account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, or from Spotify under Apps in your account settings.</p>
+
+<h2>Questions</h2>
+<p>Open an issue at <a href="https://github.com/wtlnd/lidskjalv-spotify/issues">github.com/wtlnd/lidskjalv-spotify</a>.</p>
+</main>
+</body>
+</html>
