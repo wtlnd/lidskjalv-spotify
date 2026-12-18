@@ -31,6 +31,8 @@
 // A music or video service (Spotify first) sends the phone here after "Agree", with a one-time code. The code goes on to the TV that asked for it,
 // at the home-network address it put in `state` ("<check>~<address>:<port>"). Only home-network addresses are
 // accepted, so this page can't be used to send anyone elsewhere. The code is useless without the secret the TV kept.
+// It waits for a tap, with the address shown: a link someone else made could name their own device on the same Wi-Fi,
+// and a code sent there without a look would sign them in as you, with their own secret.
 (function () {
   var q = new URLSearchParams(location.search);
   var code = q.get("code"), state = q.get("state") || "", error = q.get("error");
@@ -44,20 +46,20 @@
   if (!code || !m) return say("Open this from your TV", "On the TV, open the app's sign-in under Settings and scan the code there with your phone.");
 
   var tv = "http://" + m[1] + ":" + m[2] + "/signin?code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state);
-  function go() { location.assign(tv); }
+  function go() { try { sessionStorage.setItem("sent", state); } catch (e) {} location.assign(tv); }
   again.onclick = go;
 
   // Back from a TV that didn't answer: help instead of trying again by itself.
   var seen = false;
-  try { seen = sessionStorage.getItem("sent") === state; sessionStorage.setItem("sent", state); } catch (e) {}
+  try { seen = sessionStorage.getItem("sent") === state; } catch (e) {}
   if (seen) {
-    say("Your TV didn't answer", "Join your home Wi-Fi on this phone, then tap Try again.");
+    say("Your TV didn't answer", "Join your home Wi-Fi on this phone, then tap Try again. Your TV should be at " + m[1] + ".");
     again.hidden = false;
     return;
   }
-  say("Sending you back to your TV…", "Nothing happening? Make sure this phone is on your home Wi-Fi, then tap Try again.");
+  say("Send this sign-in to your TV?", "Your TV shows its own address beside the code you scanned. Send only if it says " + m[1] + ".");
+  again.textContent = "Send to " + m[1];
   again.hidden = false;
-  go();
 })();
 </script>
 </body>
